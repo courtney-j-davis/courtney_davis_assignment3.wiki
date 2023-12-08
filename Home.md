@@ -14,19 +14,56 @@
 
 ## There should be at least three **(3) separate pages of product options with at least six (6) items on each page in your main application for your user to choose from
 
-* * * Therefore, you may need to have several versions of your items or service (e.g. if you are selling cell phones, maybe you will offer Sprint on one page, AT&T on another, Mobi on another)
+acoustic_guitar.html
+> 6 products with images
+ 
+ukulele.html
+> 6 products with images
+
+electric_guitar.html
+> 6 products with images
+
+add products to products.json with item numbers.
+
 
 # Site navigation:
 
 ## Must be able to navigate **easily back and forth between product pages using navigation **bar
 
 ## Must have a home page
+I'd like to edit the homepage I have now. MInes is super ugly. 
 
 ## Must be able to login/register at any point while on the site
+this is done on A2 from the products_display page. Referenced W3 schools for that one. 
 
-# State:
+# State: Personalize the pages
 
 ## The user’s identity, login status, and number of items in shopping cart, needs to be maintained even when the user is not currently at the site
+
+### Each page (other than login and registration) should display the relevant personal information about the user - user name or name, login status, number of items in cart
+
+### The invoice and email must make use of the user’s personal information (name, address, etc.). You may wish to add additional information to the registration or ask the user for this at checkout.
+After using the application or making a purchase, the last page should say “Thank you, <user’s name> for your " and other relevant user info (e.g. shipping address for invoice).
+
+
+> > This is done by using session cookies. 
+
+//Define the user session in app.post (/login) using a defined variable like userSession
+const userSession = request.session;
+
+//Ask if the user is logged in already
+if(!user session.lastlogin) {
+userSession.lastlogin = "Welcome!"
+console.log(first visit);
+}else{
+userSession.lastlogin = new Date().toLocaleString
+}
+
+
+### After logging in from the login page, save the user’s ID (e.g. user name) in the session array and/or cookie. NOT in a query string.
+
+### If the user logged in previously without logging out, you will not make them log in again (unless they were away for an extended period of time) and their shopping cart will contain the items they had selected on the previous visit.
+
 
 ### This information needs to be displayed on every page
 
@@ -55,15 +92,9 @@ High usability, easy to learn. For usability you may use different form elements
 
 Realistic e-commerce site (should seem real)
 
-## Personalize the pages
-### After logging in from the login page, save the user’s ID (e.g. user name) in the session array and/or cookie. NOT in a query string.
 
-### Each page (other than login and registration) should display the relevant personal information about the user - user name or name, login status, number of items in cart
 
-### The invoice and email must make use of the user’s personal information (name, address, etc.). You may wish to add additional information to the registration or ask the user for this at checkout.
-After using the application or making a purchase, the last page should say “Thank you, <user’s name> for your " and other relevant user info (e.g. shipping address for invoice).
 
-### If the user logged in previously without logging out, you will not make them log in again (unless they were away for an extended period of time) and their shopping cart will contain the items they had selected on the previous visit.
 
 # You must implement some way to enable the user to logout without checking out. After checking out the user is always logged out and their shopping cart is emptied or destroyed.
 Security
